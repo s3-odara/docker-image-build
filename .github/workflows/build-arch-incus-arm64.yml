@@ -81,7 +81,7 @@ jobs:
           mkdir -p /var/cache/distrobuilder
 
           echo \
-            'Server = http://nj.us.mirror.archlinuxarm.org/$arch/$repo' \
+            'Server = http://mirror.archlinuxarm.org/$arch/$repo' \
             > /etc/pacman.d/mirrorlist
 
           distrobuilder build-incus images/archlinuxarm.yml \

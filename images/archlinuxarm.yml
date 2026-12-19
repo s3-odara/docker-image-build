@@ -47,16 +47,16 @@ packages:
   cleanup: true
   repositories:
     - name: core
-      url: http://nj.us.mirror.archlinuxarm.org/$arch/$repo
+      url: http://mirror.archlinuxarm.org/$arch/$repo
 
     - name: extra
-      url: http://nj.us.mirror.archlinuxarm.org/$arch/$repo
+      url: http://mirror.archlinuxarm.org/$arch/$repo
 
     - name: alarm
-      url: http://nj.us.mirror.archlinuxarm.org/$arch/$repo
+      url: http://mirror.archlinuxarm.org/$arch/$repo
 
     - name: aur
-      url: http://nj.us.mirror.archlinuxarm.org/$arch/$repo
+      url: http://mirror.archlinuxarm.org/$arch/$repo
 
   sets:
     - packages:
@@ -106,7 +106,7 @@ actions:
   - trigger: post-unpack
     action: |-
       #!/bin/sh -eu
-      echo 'Server = http://nj.us.mirror.archlinuxarm.org/$arch/$repo' > /etc/pacman.d/mirrorlist
+      echo 'Server = http://mirror.archlinuxarm.org/$arch/$repo' > /etc/pacman.d/mirrorlist
       pacman-key --populate archlinuxarm
       if ! grep -q '^DownloadUser = root' /etc/pacman.conf; then
         sed -i '/^\[options\]/a DownloadUser = root' /etc/pacman.conf

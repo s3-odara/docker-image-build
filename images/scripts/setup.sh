@@ -73,7 +73,7 @@ sed -i \
     /etc/pacman.conf
 
 if [ "$ARCH" = "aarch64" ]; then
-    echo 'Server = http://nj.us.mirror.archlinuxarm.org/$arch/$repo' > /etc/pacman.d/mirrorlist
+    echo 'Server = http://mirror.archlinuxarm.org/$arch/$repo' > /etc/pacman.d/mirrorlist
 else
     MIRRORLIST_URL="https://archlinux.org/mirrorlist/?country=JP&protocol=https"
     if command -v rankmirrors >/dev/null 2>&1; then
