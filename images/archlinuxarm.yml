@@ -19,11 +19,11 @@ files:
 
       [Network]
       DHCP=yes
-  # Fix ping
+  # Keep the ping group range within the 65,536 GIDs mapped by unprivileged containers.
   - generator: dump
     path: /etc/sysctl.d/99-ping.conf
     content: |-
-      net.ipv4.ping_group_range = 0 2147483647
+      net.ipv4.ping_group_range = 0 65535
   - generator: copy
     source: ./images/scripts/setup.sh
     path: /root/setup.sh
